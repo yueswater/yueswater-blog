@@ -8,7 +8,10 @@
 <% if(config.subtitle){ %>
     <meta name="subtitle" content="<%- config.subtitle %>">
 <% } %>
-<% if(config.description){ %>
+<%# a post may set its own description in front matter; other pages keep the site one %>
+<% if(page.description){ %>
+    <meta name="description" content="<%= page.description %>">
+<% } else if(config.description){ %>
     <meta name="description" content="<%- config.description %>">
 <% } %>
 <% if(config.keywords){ %>
