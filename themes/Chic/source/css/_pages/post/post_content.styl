@@ -358,6 +358,55 @@
     body:not(.dark-theme) &
       mix-blend-mode multiply
 
+  // a caption's source note (figureDiv.js) always sits on its own line; balanced wrapping keeps a long
+  // caption from leaving one or two characters alone on its last line
+  figcaption
+    text-wrap balance
+  figcaption .fig-source
+    display block
+    text-wrap balance
+
+  // two figures side by side: wrap them in <div class="fig-row">; they stack again on phones
+  .fig-row
+    display flex
+    gap 1.2em
+    align-items flex-end
+    justify-content center
+    figure
+      flex 1 1 0
+      min-width 0
+      margin-left 0
+      margin-right 0
+    @media (max-width 600px)
+      flex-direction column
+      align-items stretch
+
+  // embedded page (figureDiv.js {embed}): a framed iframe, with an optional image lying on its top edge
+  .fig-embed
+    position relative
+    max-width 680px
+    margin 0 auto
+    &.has-perch
+      margin-top 4.5em
+    iframe
+      display block
+      width 100%
+      height 520px
+      border 1px solid #dfe2e6
+      border-radius 8px
+      background #fff
+      .dark-theme &
+        border-color #2b3b55
+    img.fig-perch
+      position absolute
+      right 8%
+      bottom 100%
+      width 150px
+      margin 0 0 -14px
+      z-index 1
+      pointer-events none
+      mix-blend-mode normal
+
   // chart pairs (figureDiv.js): the transparent PNG drawn for the current theme is the one shown
   img.fig-dark
     display none

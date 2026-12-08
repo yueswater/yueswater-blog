@@ -20,7 +20,7 @@ thumbnail: images/cover.jpg
 heading_subtitle: true
 ---
 
-<figure><img src="images/cover.jpg" alt="《山道猴子的一生》上集的封面：一名咧嘴笑的 Wojak 穿著黑色 T 恤站在右側，左側是一名女子趴在重機上"><figcaption>《山道猴子的一生（上集）》封面（圖片來源：<a href="https://www.youtube.com/watch?v=GqNB_mZGoxY">Eric Duan</a>）</figcaption></figure>
+<figure><img src="images/cover.jpg" alt="《山道猴子的一生》上集的封面：一名咧嘴笑的 Wojak 穿著黑色 T 恤站在右側，左側是一名女子趴在重機上"><figcaption>《山道猴子的一生（上集）》封面<span class="fig-source">（圖片來源：<a href="https://www.youtube.com/watch?v=GqNB_mZGoxY">Eric Duan</a>）</span></figcaption></figure>
 
 一個在便利商店工作的年輕人，為了獲得他人的認同，不惜借貸購買重機，最後在山路上失去生命；一位對工作與感情感到失意的高中教師，在學生身上尋求情感慰藉，最終讓一段不對等的關係毀滅彼此的人生；另一名三十歲的飲料店員，明明每天辛苦工作，卻在遇見昔日同學時，不得不將自己的職業包裝得體面一些。
 
@@ -42,7 +42,7 @@ heading_subtitle: true
 
 然而，在 Wojak 的世界裡，人物經常還沒有開口，觀眾便已經知道他是誰。
 
-<figure><img src="images/wojak.jpg" alt="Wojak（Feels Guy）：黑白線條畫的光頭男子，眉頭微皺、神情憂鬱而疲憊" width="180"><figcaption>Wojak，又稱 Feels Guy（圖片來源：<a href="https://en.wikipedia.org/wiki/File:Wojak_cropped.jpg">英文維基百科</a>）</figcaption></figure>
+<figure><img src="images/wojak.jpg" alt="Wojak（Feels Guy）：黑白線條畫的光頭男子，眉頭微皺、神情憂鬱而疲憊" width="180"><figcaption>Wojak，又稱 Feels Guy<span class="fig-source">（圖片來源：<a href="https://en.wikipedia.org/wiki/File:Wojak_cropped.jpg">英文維基百科</a>）</span></figcaption></figure>
 
 一張憂鬱而疲憊的臉，象徵生活失意的普通人；一個帶有誇張男性氣質的形象，往往意味著社會地位、魅力或自信；而某些表情空洞的角色，甚至不需要展現自己的思想，就可能被觀眾歸類為缺乏主體性的 NPC。
 

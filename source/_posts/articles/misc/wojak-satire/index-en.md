@@ -19,7 +19,7 @@ thumbnail: images/cover.jpg
 heading_subtitle: true
 ---
 
-<figure><img src="images/cover.jpg" alt="Cover of part one of The Life of a Mountain Road Monkey: a grinning Wojak in a black T-shirt on the right, a woman leaning over a sport bike on the left"><figcaption>Cover of <i>The Life of a Mountain Road Monkey</i>, part one (image: <a href="https://www.youtube.com/watch?v=GqNB_mZGoxY">Eric Duan</a>)</figcaption></figure>
+<figure><img src="images/cover.jpg" alt="Cover of part one of The Life of a Mountain Road Monkey: a grinning Wojak in a black T-shirt on the right, a woman leaning over a sport bike on the left"><figcaption>Cover of <i>The Life of a Mountain Road Monkey</i>, part one <span class="fig-source">(image: <a href="https://www.youtube.com/watch?v=GqNB_mZGoxY">Eric Duan</a>)</span></figcaption></figure>
 
 A young man who works at a convenience store borrows money to buy a sport bike so that people will look up to him, and dies on a mountain road. A high school teacher, worn down by work and a failing love life, looks to a student for comfort, and the unequal relationship wrecks both their lives. A thirty-year-old who works hard every day at a boba shop runs into old classmates and finds himself dressing up his job to sound respectable.
 
@@ -41,7 +41,7 @@ Characters in a traditional novel take time to build. Readers come to know someo
 
 In the world of Wojak, the audience often knows who a character is before he says a word.
 
-<figure><img src="images/wojak.jpg" alt="Wojak (Feels Guy): a bald man drawn in black lines, brow slightly furrowed, looking sad and tired" width="180"><figcaption>Wojak, also called Feels Guy (image: <a href="https://en.wikipedia.org/wiki/File:Wojak_cropped.jpg">English Wikipedia</a>)</figcaption></figure>
+<figure><img src="images/wojak.jpg" alt="Wojak (Feels Guy): a bald man drawn in black lines, brow slightly furrowed, looking sad and tired" width="180"><figcaption>Wojak, also called Feels Guy <span class="fig-source">(image: <a href="https://en.wikipedia.org/wiki/File:Wojak_cropped.jpg">English Wikipedia</a>)</span></figcaption></figure>
 
 A sad, tired face stands for the ordinary person whose life has gone nowhere. An exaggeratedly masculine figure signals status, charm or confidence. Some blank-faced characters never need to show a thought of their own before viewers file them away as NPCs, people with no inner life.
 

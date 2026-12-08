@@ -27,7 +27,13 @@
 var fencedDiv = require('./lib/fencedDiv');
 
 var FIG_ATTRS_PATTERN = '#fig-[\\w-]+';
-var IMAGE_RE = /^!\[([^\]]*)\]\(([^)\s]+)\)(?:\{([^}]*)\})?\n?([\s\S]*)$/;
+// the caption may hold [text](url) links, so brackets one level deep are allowed inside the alt text
+var IMAGE_RE = /^!\[((?:[^\[\]]|\[[^\]]*\])*)\]\(([^)\s]+)\)(?:\{([^}]*)\})?\n?([\s\S]*)$/;
+
+// alt attribute: the caption as plain text (links reduced to their text, no quotes or markup)
+function plainAlt(text) {
+  return text.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/\*\*|`/g, '').replace(/"/g, '&quot;');
+}
 
 hexo.extend.filter.register('before_post_render', function (data) {
   var word = data.lang === 'en' ? 'Figure' : '圖';
@@ -45,7 +51,7 @@ hexo.extend.filter.register('before_post_render', function (data) {
     var imageMatch = body.match(IMAGE_RE);
     if (!imageMatch) return body;
 
-    var alt = imageMatch[1];
+    var alt = plainAlt(imageMatch[1]);
     var src = imageMatch[2];
     var attrs = imageMatch[3];
     var extraCaption = imageMatch[4] || '';
@@ -56,17 +62,29 @@ hexo.extend.filter.register('before_post_render', function (data) {
       if (widthMatch) extra += ' width="' + widthMatch[1] + '"';
     }
 
-    var caption = extraCaption.trim() || alt;
+    var caption = extraCaption.trim() || imageMatch[1];
     var captionHtml = hexo.render.renderSync({ text: caption, engine: 'markdown' })
       .replace(/^<p>/, '')
       .replace(/<\/p>\s*$/, '')
-      .trim();
+      .trim()
+      // the trailing source note moves to the next line as a whole rather than breaking inside
+      .replace(/(（(?:圖片|資料)?來源[:：][\s\S]*?）|\((?:[Ii]mage|[Dd]ata|(?:[Ii]mage |[Dd]ata )?[Ss]ource):[\s\S]*?\))\s*$/,
+        '<span class="fig-source">$1</span>');
 
     // bold "圖 1" / "Figure 1", then a plain space and the caption (no colon)
     var label = '<strong>' + word + ' ' + numbers[id] + '</strong> ';
     // chart images come as a -light/-dark pair: emit both, the stylesheet shows the one for the theme
     var imgHtml;
-    if (/-light\.\w+$/.test(src)) {
+    // {embed height=520 perch=images/x.png}: the src is a page shown in an iframe, optionally with an
+    // image lying on its top edge (purely decorative)
+    if (attrs && /(^|\s)embed(\s|$)/.test(attrs)) {
+      var heightMatch = attrs.match(/height\s*=\s*"?(\d+)"?/);
+      var perchMatch = attrs.match(/perch\s*=\s*"?([^"\s]+)"?/);
+      imgHtml = '<div class="fig-embed' + (perchMatch ? ' has-perch' : '') + '">' +
+        (perchMatch ? '<img class="fig-perch" src="' + perchMatch[1] + '" alt="" aria-hidden="true">' : '') +
+        '<iframe src="' + src + '" title="' + alt + '" loading="lazy" allowfullscreen' +
+        (heightMatch ? ' style="height:' + heightMatch[1] + 'px"' : '') + '></iframe></div>';
+    } else if (/-light\.\w+$/.test(src)) {
       var darkSrc = src.replace(/-light(\.\w+)$/, '-dark$1');
       imgHtml = '<img class="fig-light" src="' + src + '" alt="' + alt + '"' + extra + '>' +
         '<img class="fig-dark" src="' + darkSrc + '" alt="' + alt + '"' + extra + '>';
